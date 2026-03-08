@@ -121,3 +121,45 @@ with tab3:
         st.download_button("📥 Descarcă Planul pentru Excel", csv_data, "Plan_Nutritie.csv", "text/csv")
     else:
         st.info("Calculează planul pentru a vedea progresul.")
+        import streamlit as st
+import pandas as pd
+import plotly.express as px
+from datetime import datetime
+
+# --- 0. SISTEM DE SECURITATE (LOGIN) ---
+def verificare_parola():
+    if "autentificat" not in st.session_state:
+        st.session_state.autentificat = False
+
+    if not st.session_state.autentificat:
+        st.title("🔒 Acces Restricționat")
+        parola_introdusa = st.text_input("Introdu parola pentru acces:", type="password")
+        if st.button("Autentificare"):
+            parola_corecta = "nutrifit2026"  # <--- SCHIMBĂ PAROLA AICI
+            if parola_introdusa == parola_corecta:
+                st.session_state.autentificat = True
+                st.rerun()
+            else:
+                st.error("Parolă incorectă! Contactează administratorul pentru acces.")
+        return False
+    return True
+
+# --- DACĂ NU E AUTENTIFICAT, OPRIM EXECUȚIA AICI ---
+if verificare_parola():
+
+    # --- 1. CONFIGURARE PAGINĂ (Restul codului tău) ---
+    st.set_page_config(page_title="NutriFit Pro", layout="wide")
+    
+    # [Restul codului tău de la pasul anterior începe aici...]
+    st.title("🍎 NutriFit Pro: Consultantul tău Digital")
+    
+    if 'calculat' not in st.session_state:
+        st.session_state.calculat = False
+
+    tab1, tab2, tab3 = st.tabs(["📊 Calculator & Macros", "🍱 Meniuri & Alimente Preferate", "📈 Jurnal Progres"])
+
+    # (Aici pui tot restul codului pe care l-am finalizat împreună)
+    # ... [Copiaza restul codului din nutritie.py aici sub Tab-uri] ...
+    
+    # NOTĂ: Asigură-te că indentezi (dai un Tab la dreapta) tot restul codului 
+    # pentru a fi în interiorul blocului "if verificare_parola():"
